@@ -1,0 +1,467 @@
+/* =====================================================
+   FILE CSS DÙNG CHUNG CHO TOÀN BỘ WEBSITE
+   Muốn đổi màu cả trang thì chỉ cần sửa ở bảng màu bên dưới
+   ===================================================== */
+
+/* --- BẢNG MÀU --- */
+:root {
+    --mau-chinh: #1e2b45;     /* xanh chàm (màu nhuộm truyền thống) */
+    --mau-nhan: #b3342a;      /* đỏ son (màu sơn mài) */
+    --mau-nhan-dam: #8f2820;  /* đỏ son đậm hơn, dùng khi rê chuột */
+    --mau-vang: #e0b058;      /* vàng nhạt như màu tre */
+    --mau-nen: #f5f3ee;       /* nền trang giống giấy dó */
+    --mau-vien: #e6e2d9;      /* màu viền nhạt của các khung */
+    --mau-chu: #2b2b2b;
+    --mau-chu-phu: #5f5f5f;
+    --do-bong: 0 6px 18px rgba(30, 43, 69, 0.12);  /* bóng đổ nhẹ khi rê chuột */
+}
+
+/* --- CÀI ĐẶT CHUNG --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Tahoma, sans-serif;
+    background-color: var(--mau-nen);
+    color: var(--mau-chu);
+    line-height: 1.7;
+}
+
+/* Tiêu đề dùng phông có chân (serif) cho có cảm giác truyền thống */
+h1, h2, h3, h4 {
+    font-family: 'Lora', Georgia, serif;
+    line-height: 1.3;
+}
+
+/* Viền vàng khi dùng phím Tab để chọn liên kết */
+a:focus-visible {
+    outline: 3px solid var(--mau-vang);
+    outline-offset: 3px;
+}
+
+/* =====================================================
+   HEADER & MENU (dính ở đầu trang khi cuộn)
+   ===================================================== */
+header {
+    background-color: var(--mau-chinh);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 30px;
+    padding: 14px 5vw;
+    position: sticky;   /* cuộn trang menu vẫn nằm trên cùng */
+    top: 0;
+    z-index: 10;
+    border-bottom: 3px solid var(--mau-nhan);
+}
+
+header .logo h2 {
+    color: var(--mau-vang);
+    font-size: 24px;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+}
+
+header nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent; /* viền trong suốt để chữ không bị nhảy khi rê chuột */
+    transition: 0.3s;
+}
+
+header nav ul li a:hover,
+header nav ul li a.active {
+    color: var(--mau-vang);
+    border-bottom-color: var(--mau-vang);
+}
+
+/* =====================================================
+   BANNER (khung lớn đầu trang)
+   ===================================================== */
+.banner {
+    /* Hoa văn đan nan tre trên nền xanh chàm */
+    background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 16px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 16px),
+        var(--mau-chinh);
+    min-height: 380px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+}
+
+/* Banner trang chủ: dùng ảnh thật, phủ một lớp xanh chàm để chữ dễ đọc */
+.banner-anh {
+    background: linear-gradient(rgba(30, 43, 69, 0.72), rgba(30, 43, 69, 0.72)),
+                url('images/langtranhdongho.jpg') center / cover;
+    min-height: 460px;
+}
+
+.banner-content {
+    max-width: 700px;
+}
+
+.banner-content h1 {
+    font-size: clamp(28px, 5vw, 44px); /* tự co giãn theo độ rộng màn hình */
+    margin-bottom: 16px;
+}
+
+.banner-content p {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 28px;
+}
+
+/* Dải tiêu đề của các trang con: dùng lại nền banner nhưng thấp hơn */
+.tieu-de-trang {
+    min-height: 0;
+    padding: 48px 20px;
+}
+
+.tieu-de-trang h1 {
+    font-size: clamp(26px, 4vw, 36px);
+    margin-bottom: 8px;
+}
+
+.tieu-de-trang p {
+    margin-bottom: 0;
+}
+
+/* Nút bấm */
+.btn-xem {
+    display: inline-block;
+    background-color: var(--mau-nhan);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-xem:hover {
+    background-color: var(--mau-nhan-dam);
+}
+
+/* =====================================================
+   KHUNG NỘI DUNG CHUNG
+   ===================================================== */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+/* Khối nền trắng để các phần liền nhau nhìn tách bạch */
+.nen-trang {
+    background-color: white;
+}
+
+.nen-trang .card {
+    background-color: var(--mau-nen);
+}
+
+/* Đoạn giới thiệu và liên hệ: căn giữa, dòng chữ không quá dài */
+.gioi-thieu,
+.lien-he {
+    max-width: 760px;
+    text-align: center;
+}
+
+.gioi-thieu p,
+.lien-he p {
+    margin-bottom: 10px;
+}
+
+.lien-he a {
+    color: var(--mau-nhan);
+}
+
+/* Tiêu đề từng phần, có gạch đỏ nhỏ bên dưới */
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 36px;
+    color: var(--mau-chinh);
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--mau-nhan);
+    margin: 12px auto 0;
+}
+
+/* =====================================================
+   CARD (khung có ảnh + chữ) VÀ LƯỚI CARD
+   .card dùng ở trang chủ, danh sách, sản phẩm
+   .card-item dùng trong các trang chi tiết (cùng kiểu dáng)
+   ===================================================== */
+.grid-langnghe,
+.card-grid {
+    display: grid;
+    /* Mỗi cột rộng ít nhất 260px, nhiều cột nhất có thể (auto-fill: ít card thì card vẫn giữ cỡ cũ, không phình to).
+       Màn hình rộng: 3 cột, màn hình nhỏ: 2 hoặc 1 cột. Thêm card mới sẽ tự xuống hàng. */
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.card-grid {
+    margin-bottom: 40px;
+}
+
+.card,
+.card-item {
+    background: white;
+    border: 1px solid var(--mau-vien);
+    border-radius: 8px;
+    overflow: hidden; /* bo góc cho cả ảnh bên trong */
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.card:hover,
+.card-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--do-bong);
+}
+
+/* Card là một liên kết: bỏ gạch chân, rê chuột thì viền đổi màu */
+a.card {
+    display: flex;            /* xếp ảnh và chữ theo chiều dọc để các card trong một hàng cao bằng nhau */
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+}
+
+a.card .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+a.card:hover {
+    border-color: var(--mau-nhan);
+}
+
+.card-body,
+.card-content {
+    padding: 20px;
+}
+
+.card h3,
+.card-item h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: var(--mau-chinh);
+}
+
+.card p,
+.card-item p {
+    font-size: 15px;
+    color: var(--mau-chu-phu);
+    line-height: 1.6;
+}
+
+/* Dòng chữ "Xem sản phẩm" cuối card */
+.xem-them {
+    display: inline-block;
+    margin-top: auto;         /* đẩy xuống đáy card */
+    padding-top: 10px;
+    color: var(--mau-nhan);
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* =====================================================
+   ẢNH: TẤT CẢ ẢNH CÙNG MỘT TỈ LỆ KHUNG
+   aspect-ratio: 3 / 2  -> khung luôn rộng gấp 1,5 lần cao
+   object-fit: cover    -> ảnh tự cắt cho vừa khung, không bị méo
+   Ảnh to hay nhỏ cỡ nào cũng hiện đều nhau, không cần sửa từng ảnh.
+   ===================================================== */
+.card img,
+.card-item img,
+.buoc img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+/* =====================================================
+   TRANG CHI TIẾT LÀNG NGHỀ
+   ===================================================== */
+.chi-tiet {
+    max-width: 960px; /* hẹp hơn một chút để dòng chữ dễ đọc */
+}
+
+/* Ảnh lớn đầu trang */
+.anh-chi-tiet {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 8;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: var(--do-bong);
+    margin-bottom: 20px;
+}
+
+/* h2: tiêu đề mục lớn, có vạch đỏ bên trái */
+.chi-tiet h2 {
+    font-size: 28px;
+    color: var(--mau-chinh);
+    margin: 48px 0 18px;
+    padding-left: 14px;
+    border-left: 5px solid var(--mau-nhan);
+}
+
+.chi-tiet h3 {
+    font-size: 20px;
+    color: var(--mau-nhan-dam);
+    margin: 28px 0 8px;
+}
+
+.chi-tiet h4 {
+    font-size: 17px;
+    color: var(--mau-chinh);
+    margin: 20px 0 6px;
+}
+
+.chi-tiet p {
+    margin-bottom: 12px;
+}
+
+.chi-tiet ul,
+.chi-tiet ol {
+    margin: 8px 0 16px 24px;
+}
+
+.chi-tiet li {
+    margin-bottom: 6px;
+}
+
+.chi-tiet .btn-xem {
+    margin-top: 40px;
+}
+
+/* Mỗi bước trong quy trình: một khung trắng, ảnh nằm lệch sang một bên */
+.cac-buoc {
+    list-style: none; /* tiêu đề đã có sẵn số thứ tự nên bỏ số mặc định */
+    margin: 0;
+}
+
+.buoc {
+    display: flow-root; /* để khung ôm trọn ảnh đang float */
+    background-color: white;
+    border: 1px solid var(--mau-vien);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 0 0 20px;
+}
+
+.buoc h3 {
+    margin-top: 0;
+}
+
+/* Ảnh nằm bên phải, các bước chẵn thì nằm bên trái cho đỡ đơn điệu */
+.buoc img {
+    float: right;
+    width: 44%;
+    margin: 4px 0 8px 24px;
+    border-radius: 6px;
+}
+
+.buoc:nth-child(even) img {
+    float: left;
+    margin: 4px 24px 8px 0;
+}
+
+/* Tiêu đề trong card ở trang chi tiết: bỏ khoảng cách phía trên cho khớp các card khác */
+.chi-tiet .card-item h3 {
+    margin: 0 0 8px;
+}
+
+/* Liên kết trong đoạn văn của trang chi tiết */
+.chi-tiet p a {
+    color: var(--mau-nhan);
+    font-weight: 600;
+}
+
+/* Mục sản phẩm và dòng đặc trưng ở cuối trang chi tiết */
+.san-pham-men-section {
+    margin-top: 40px;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+footer {
+    background-color: var(--mau-chinh);
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 14px;
+}
+
+/* =====================================================
+   MÀN HÌNH ĐIỆN THOẠI (rộng dưới 700px)
+   ===================================================== */
+@media (max-width: 700px) {
+    .container {
+        padding: 40px 16px;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .chi-tiet h2 {
+        font-size: 24px;
+    }
+
+    .banner-anh {
+        min-height: 380px;
+    }
+
+    /* Ảnh trong các bước chiếm hết chiều ngang, nằm trên chữ */
+    .buoc img,
+    .buoc:nth-child(even) img {
+        float: none;
+        width: 100%;
+        margin: 0 0 14px;
+    }
+}
+
+/* Nút căn giữa (ví dụ "Xem tất cả làng nghề" ở trang chủ) */
+.nut-giua {
+    text-align: center;
+    margin-top: 32px;
+}
+
+/* Chỗ chưa điền nội dung (thẻ <mark>) hiện nền vàng nhạt cho dễ tìm */
+mark {
+    background-color: #fff1b8;
+    color: inherit;
+    padding: 0 3px;
+    border-radius: 3px;
+}
