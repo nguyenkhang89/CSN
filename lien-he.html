@@ -39,15 +39,47 @@
     <section class="banner tieu-de-trang">
         <div class="banner-content">
             <h1>Liên Hệ</h1>
-            <p>Thông tin sinh viên thực hiện đồ án.</p>
+            <p>Gửi góp ý cho website hoặc liên hệ qua email.</p>
         </div>
     </section>
 
-    <main class="container lien-he">
-        <p>Đồ án cơ sở ngành – Website giới thiệu làng nghề truyền thống Việt Nam.</p>
-        <p><strong>Sinh viên thực hiện:</strong> Nguyễn Minh Khang</p>
-        <!-- Đổi email bên dưới thành email thật của bạn -->
-        <p><strong>Email:</strong> <a href="mailto:nguyenminhkhangphucuong@gmail.com">nguyenminhkhangphucuong@gmail.com</a></p>
+    <main class="container lien-he-trang">
+
+        <!-- KHUNG GỬI GÓP Ý. Chỉ làm hình thức: bấm "Gửi góp ý" thì hiện thông báo thành công,
+             không gửi email thật. Cách làm không cần JavaScript:
+             - form có action="#gui-thanh-cong" nên khi gửi, trang quay về đúng thẻ id="gui-thanh-cong"
+             - trong CSS, khi thẻ đó đang là mục tiêu (:target) thì hiện thông báo và ẩn biểu mẫu đi -->
+        <section class="hop-lien-he">
+            <h2>Gửi góp ý cho website</h2>
+
+            <!-- Thông báo thành công: bình thường bị ẩn -->
+            <div id="gui-thanh-cong" class="thanh-cong">
+                <p class="tc-tieu-de">&#10003; Gửi thành công!</p>
+                <p>Cảm ơn bạn đã góp ý cho website. Mình sẽ xem và phản hồi sớm nhất có thể.</p>
+                <a href="lien-he.html" class="btn-xem">Gửi góp ý khác</a>
+            </div>
+
+            <!-- Biểu mẫu: required = bắt buộc nhập, trình duyệt tự báo lỗi nếu bỏ trống -->
+            <form class="form-gop-y" action="#gui-thanh-cong" method="get">
+                <label for="ho-ten">Họ và tên</label>
+                <input type="text" id="ho-ten" name="ho_ten" placeholder="Nhập họ và tên" required>
+
+                <label for="email">Email của bạn</label>
+                <input type="email" id="email" name="email" placeholder="ten@example.com" required>
+
+                <label for="noi-dung">Nội dung góp ý</label>
+                <textarea id="noi-dung" name="noi_dung" placeholder="Bạn muốn góp ý điều gì về website?" required></textarea>
+
+                <button type="submit" class="btn-xem">Gửi góp ý</button>
+            </form>
+        </section>
+
+        <!-- Email để mọi người liên hệ trực tiếp. Đổi thành email thật của bạn -->
+        <p class="email-lien-he">Hoặc gửi email trực tiếp tới
+            <a href="mailto:nguyenminhkhangphucuong@gmail.com">nguyenminhkhangphucuong@gmail.com</a>
+        </p>
+
+        
     </main>
 
     <!-- FOOTER: giống nhau ở mọi trang -->

@@ -465,3 +465,116 @@ mark {
     padding: 0 3px;
     border-radius: 3px;
 }
+
+/* =====================================================
+   TRANG LIÊN HỆ
+   ===================================================== */
+.lien-he-trang {
+    max-width: 720px;
+}
+
+/* Khung trắng, viền nhạt, bo góc (giống các card khác) */
+.hop-lien-he {
+    background-color: white;
+    border: 1px solid var(--mau-vien);
+    border-radius: 8px;
+    padding: 28px;
+}
+
+.hop-lien-he h2 {
+    font-size: 22px;
+    color: var(--mau-chinh);
+    margin-bottom: 14px;
+    padding-left: 12px;
+    border-left: 5px solid var(--mau-nhan);
+}
+
+/* Biểu mẫu góp ý */
+.form-gop-y label {
+    display: block;
+    font-weight: 600;
+    color: var(--mau-chinh);
+    margin: 14px 0 6px;
+}
+
+.form-gop-y input,
+.form-gop-y textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--mau-vien);
+    border-radius: 6px;
+    background-color: var(--mau-nen);
+    font: inherit;            /* dùng cùng phông chữ với phần còn lại của trang */
+}
+
+.form-gop-y textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.form-gop-y input:focus-visible,
+.form-gop-y textarea:focus-visible {
+    outline: 3px solid var(--mau-vang);
+    border-color: var(--mau-vang);
+}
+
+.form-gop-y button {
+    margin-top: 18px;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+/* THÔNG BÁO GỬI THÀNH CÔNG (chỉ hình thức, không dùng JavaScript)
+   - Bình thường bị ẩn (display: none)
+   - Khi địa chỉ trang có đuôi #gui-thanh-cong thì thẻ này là :target => hiện ra
+   - Dấu ~ chọn biểu mẫu đứng sau thẻ đó => ẩn biểu mẫu đi */
+.thanh-cong {
+    display: none;
+    scroll-margin-top: 100px;   /* chừa chỗ cho menu cố định, thông báo không bị che khi trang nhảy tới */
+    text-align: center;
+    background-color: #eef6ee;
+    border: 1px solid #b9d9bd;
+    border-radius: 8px;
+    padding: 28px 20px;
+}
+
+.thanh-cong:target {
+    display: block;
+}
+
+.thanh-cong:target ~ .form-gop-y {
+    display: none;
+}
+
+.thanh-cong .tc-tieu-de {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2d6a3e;
+    margin-bottom: 8px;
+}
+
+.thanh-cong p {
+    margin-bottom: 14px;
+}
+
+/* Dòng email bên dưới khung góp ý */
+.email-lien-he {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.email-lien-he a {
+    color: var(--mau-nhan);
+    font-weight: 600;
+    word-break: break-word;   /* email dài thì tự xuống dòng, không tràn */
+}
+
+/* Điện thoại: thu nhỏ khoảng đệm của khung góp ý */
+@media (max-width: 700px) {
+    .hop-lien-he {
+        padding: 20px;
+    }
+}
